@@ -83,6 +83,15 @@ function assam_explorer_scripts() {
 		ASSAM_EXPLORER_VERSION
 	);
 
+	if ( is_page( 'about-us' ) || is_page_template( 'page-about-us.php' ) ) {
+		wp_enqueue_style(
+			'assam-explorer-about-us',
+			get_template_directory_uri() . '/assets/css/about-us.css',
+			array( 'assam-explorer-style' ),
+			ASSAM_EXPLORER_VERSION
+		);
+	}
+
 	wp_enqueue_script(
 		'assam-explorer-main',
 		get_template_directory_uri() . '/assets/js/main.js',
