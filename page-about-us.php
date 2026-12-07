@@ -105,7 +105,7 @@ get_header();
 			<div class="ae-section-head">
 				<span class="ae-eyebrow">HOW WE WORK</span>
 				<h2 class="ae-section-title">From First Idea to Unforgettable Memories</h2>
-				<p class="ae-section-sub">A simple, transparent 3-step planning experience built around your pace and budget.</p>
+				<p class="ae-section-sub">A simple, transparent 6-step planning experience built around your pace and budget.</p>
 			</div>
 
 			<div class="ae-journey-steps__grid">
@@ -130,18 +130,46 @@ get_header();
 				<article class="ae-step-card">
 					<span class="ae-step-card__bg-num" aria-hidden="true">03</span>
 					<div class="ae-step-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+					</div>
+					<h3>Seamless Permits &amp; Safaris</h3>
+					<p>We arrange Kaziranga jeep/elephant safaris, Inner Line Permits (ILP), and entry passes in advance with zero last-minute hassle.</p>
+				</article>
+
+				<article class="ae-step-card">
+					<span class="ae-step-card__bg-num" aria-hidden="true">04</span>
+					<div class="ae-step-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+					</div>
+					<h3>Handpicked Stays &amp; Verified Cabs</h3>
+					<p>Check into personally inspected tea bungalows, eco-lodges, and travel with experienced local hill drivers.</p>
+				</article>
+
+				<article class="ae-step-card">
+					<span class="ae-step-card__bg-num" aria-hidden="true">05</span>
+					<div class="ae-step-card__icon">
 						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
 					</div>
 					<h3>Travel With 24/7 Support</h3>
 					<p>Enjoy dedicated drivers, local guides, and round-the-clock WhatsApp assistance throughout your Northeast journey.</p>
+				</article>
+
+				<article class="ae-step-card">
+					<span class="ae-step-card__bg-num" aria-hidden="true">06</span>
+					<div class="ae-step-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+					</div>
+					<h3>Flexible Pace &amp; Post-Trip Care</h3>
+					<p>Adjust sightseeing stops on the go and count on our Guwahati team for smooth airport drops and future Northeast trails.</p>
 				</article>
 			</div>
 		</div>
 	</section>
 
 	<!-- 5. Deep Forest Bento Section (Mission, Vision & Specialties) -->
-	<section class="ae-bento-purpose">
-		<div class="ae-container">
+	<section class="ae-bento-purpose" style="background-image: url('https://assamexplorer.com/wp-content/uploads/2026/02/rqGubX9aa6PEJbpFwnghydS9TYR200INuJrsL45l_1DK4MimVWYL6SSuoVeMvlpaN5Rxo_T7XQZRP7Ou0LEl6ZShAj77qWSywzziMYBZCpk-1024x683.jpg');">
+		<div class="ae-bento-purpose__overlay"></div>
+		<div class="ae-container ae-bento-purpose__inner">
 			<div class="ae-bento-purpose__grid">
 				<div class="ae-bento-main">
 					<span class="ae-eyebrow ae-eyebrow--gold">OUR PURPOSE</span>
@@ -160,22 +188,30 @@ get_header();
 
 				<div class="ae-bento-tiles">
 					<div class="ae-bento-tile">
-						<span class="ae-bento-tile__tag">01</span>
+						<div class="ae-bento-tile__icon">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+						</div>
 						<h4>Eco-Friendly Tourism</h4>
 						<p>Low-impact stays and responsible wildlife viewing across Assam&rsquo;s sanctuaries.</p>
 					</div>
 					<div class="ae-bento-tile">
-						<span class="ae-bento-tile__tag">02</span>
+						<div class="ae-bento-tile__icon">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+						</div>
 						<h4>Wildlife &amp; Safaris</h4>
 						<p>Expert-guided Kaziranga &amp; Manas safaris timed for peak sightings.</p>
 					</div>
 					<div class="ae-bento-tile">
-						<span class="ae-bento-tile__tag">03</span>
+						<div class="ae-bento-tile__icon">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+						</div>
 						<h4>Heritage &amp; Culture</h4>
 						<p>Sattriya traditions in Majuli, Ahom monuments, and vibrant Bihu festivals.</p>
 					</div>
 					<div class="ae-bento-tile">
-						<span class="ae-bento-tile__tag">04</span>
+						<div class="ae-bento-tile__icon">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>
+						</div>
 						<h4>Off-Beat Expeditions</h4>
 						<p>Seamless ILP permits and curated routes into Meghalaya &amp; Arunachal.</p>
 					</div>
