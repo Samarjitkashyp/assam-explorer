@@ -129,7 +129,7 @@ $ae_img_uri = get_template_directory_uri() . '/assets/images/';
 						<span class="ae-bento-tag">Heritage &amp; Hills</span>
 						<h3 class="ae-bento-title">Kamrup Metropolitan &amp; Kamakhya</h3>
 						<p class="ae-bento-desc">Guwahati's spiritual heartland, ancient hilltop shrines, and vibrant Brahmaputra riverbanks.</p>
-						<a href="<?php echo esc_url( home_url( '/destinations/kamrup-metropolitan/' ) ); ?>" class="ae-bento-link">Explore Destination &rarr;</a>
+						<a href="<?php echo esc_url( assam_explorer_get_single_destination_url( 'kamrup-metropolitan' ) ); ?>" class="ae-bento-link">Explore Destination &rarr;</a>
 					</div>
 				</article>
 
@@ -140,7 +140,7 @@ $ae_img_uri = get_template_directory_uri() . '/assets/images/';
 						<span class="ae-bento-tag">Tea &amp; Culture</span>
 						<h3 class="ae-bento-title">Jorhat &amp; Majuli Tea Trails</h3>
 						<p class="ae-bento-desc">Sprawling heritage tea estates and ferry access to the world's largest river island.</p>
-						<a href="<?php echo esc_url( home_url( '/destinations/jorhat/' ) ); ?>" class="ae-bento-link">Explore Destination &rarr;</a>
+						<a href="<?php echo esc_url( assam_explorer_get_single_destination_url( 'jorhat' ) ); ?>" class="ae-bento-link">Explore Destination &rarr;</a>
 					</div>
 				</article>
 

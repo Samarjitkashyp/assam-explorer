@@ -22,8 +22,8 @@ get_header();
 		<div class="ae-container ae-about-hero__inner">
 			<h1 class="ae-about-hero__title">About Assam Explorer &ndash; Trusted Assam &amp; Northeast India Travel Guide</h1>
 			<p class="ae-about-hero__subtitle">Based in Guwahati, we help travelers discover authentic destinations, wildlife safaris, verified hotels, and custom tour packages across Assam &amp; North East India.</p>
-			<div class="ae-about-hero__actions" style="margin-top: 24px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-				<a href="<?php echo esc_url( home_url( '/tour-packages/' ) ); ?>" class="ae-btn">Explore Tour Packages</a>
+			<div class="ae-about-hero__actions" style="margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+				<a href="<?php echo esc_url( home_url( '/tour-packages/' ) ); ?>" class="ae-btn ae-btn-primary">Explore Tour Packages</a>
 				<a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="ae-btn ae-btn-outline">Plan Your Custom Trip</a>
 			</div>
 		</div>
@@ -90,8 +90,9 @@ get_header();
 					<div class="ae-photo-frame">
 						<img src="https://assamexplorer.com/wp-content/uploads/2026/02/zfieksxhhpffcwmxna2h.jpg" alt="Assam Explorer Local Travel Experts" loading="lazy" />
 						<div class="ae-photo-badge">
-							<strong>100% Local</strong>
-							<span>Guwahati Headquartered</span>
+							<span class="ae-photo-badge__tag">Seven Sisters Specialists</span>
+							<strong>Assam &bull; Meghalaya &bull; Arunachal</strong>
+							<span>On-Ground Local Support Since 2019</span>
 						</div>
 					</div>
 				</div>
@@ -276,35 +277,19 @@ get_header();
 		</div>
 	</section>
 
-	<!-- 7. Trust Guarantees + Featured Traveler Review -->
+	<!-- 7. Why Choose Us (Bento Spotlight + 2x2 Guarantees) -->
 	<section class="ae-trust-showcase">
 		<div class="ae-container">
-			<div class="ae-trust-showcase__grid">
-				<div class="ae-trust-showcase__left">
-					<span class="ae-eyebrow">WHY ASSAM EXPLORER</span>
-					<h2 class="ae-section-title">Travel With Confidence &amp; Local Backing</h2>
-					<div class="ae-guarantee-grid">
-						<div class="ae-guarantee-item">
-							<strong>Zero Hidden Costs</strong>
-							<span>Clear, itemized quotes before you book.</span>
-						</div>
-						<div class="ae-guarantee-item">
-							<strong>24/7 WhatsApp Support</strong>
-							<span>Instant local help throughout your trip.</span>
-						</div>
-						<div class="ae-guarantee-item">
-							<strong>Permit &amp; Safari Desk</strong>
-							<span>ILP &amp; Kaziranga permits handled end-to-end.</span>
-						</div>
-						<div class="ae-guarantee-item">
-							<strong>Vetted Stays &amp; Cabs</strong>
-							<span>Personally inspected hotels and experienced drivers.</span>
-						</div>
-					</div>
-				</div>
+			<div class="ae-section-head">
+				<span class="ae-eyebrow">WHY ASSAM EXPLORER</span>
+				<h2 class="ae-section-title">Travel With Confidence &amp; Local Backing</h2>
+				<p class="ae-section-sub">Backed by our Guwahati operations desk, verified stays, and transparent pricing across Assam &amp; the Seven Sisters.</p>
+			</div>
 
-				<div class="ae-trust-showcase__right">
-					<div class="ae-review-highlight">
+			<div class="ae-why-bento">
+				<div class="ae-why-bento__spotlight" style="background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.88) 100%), url('<?php echo esc_url( get_template_directory_uri() . '/assets/images/brahmaputra.jpg' ); ?>');">
+					<span class="ae-why-bento__rating">&#9733; 4.9 / 5 Verified Guest Rating</span>
+					<div class="ae-why-bento__review">
 						<div class="ae-review-highlight__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
 						<p class="ae-review-highlight__quote">&ldquo;Assam Explorer turned our 7-day Kaziranga &amp; Majuli trip into the smoothest family vacation we&rsquo;ve ever taken. Every safari permit, ferry, and tea-bungalow stay was spot on.&rdquo;</p>
 						<div class="ae-review-highlight__author">
@@ -312,63 +297,125 @@ get_header();
 							<span>Bengaluru &bull; 7-Day Assam Heritage &amp; Wildlife Tour</span>
 						</div>
 					</div>
-					<div class="ae-cruise-thumb">
-						<img src="https://assamexplorer.com/wp-content/uploads/2026/02/brahmaputra-cruise-1024x611.jpg" alt="Brahmaputra River Cruise - Assam Explorer" loading="lazy" />
+				</div>
+
+				<div class="ae-why-bento__card">
+					<div class="ae-why-bento__top">
+						<span class="ae-why-bento__icon" aria-hidden="true">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+						</span>
+						<span class="ae-why-bento__num">01</span>
 					</div>
+					<h3>Zero Hidden Costs</h3>
+					<p>Clear, itemized quotes before you book — every permit, toll, and stay is listed upfront.</p>
+				</div>
+
+				<div class="ae-why-bento__card">
+					<div class="ae-why-bento__top">
+						<span class="ae-why-bento__icon" aria-hidden="true">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+						</span>
+						<span class="ae-why-bento__num">02</span>
+					</div>
+					<h3>24/7 WhatsApp Support</h3>
+					<p>Instant local help from our Guwahati desk throughout your journey across the Northeast.</p>
+				</div>
+
+				<div class="ae-why-bento__card">
+					<div class="ae-why-bento__top">
+						<span class="ae-why-bento__icon" aria-hidden="true">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+						</span>
+						<span class="ae-why-bento__num">03</span>
+					</div>
+					<h3>Permit &amp; Safari Desk</h3>
+					<p>Inner Line Permits (ILP) and Kaziranga/Pobitora jeep safari slots handled end-to-end.</p>
+				</div>
+
+				<div class="ae-why-bento__card">
+					<div class="ae-why-bento__top">
+						<span class="ae-why-bento__icon" aria-hidden="true">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+						</span>
+						<span class="ae-why-bento__num">04</span>
+					</div>
+					<h3>Vetted Stays &amp; Cabs</h3>
+					<p>Personally inspected tea bungalows, eco-lodges, and hill-experienced local drivers.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- 8. Contained Rounded CTA Card -->
-	<section class="ae-cta-wrap">
+	<!-- 8. Full-Width Sticky CTA Banner (Same as Homepage) -->
+	<section class="ae-cta-banner ae-cta-full" aria-labelledby="ae-cta-heading" style="background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.78) 100%), url('<?php echo esc_url( get_template_directory_uri() . '/assets/images/jorhat.jpg' ); ?>'); background-size: cover; background-position: center; background-attachment: fixed;">
+		<div class="ae-container ae-cta-inner">
+			<div class="ae-cta-text">
+				<span class="ae-hero-badge" style="margin-bottom: 14px;">Tailored Assam Experiences</span>
+				<h2 id="ae-cta-heading" class="ae-cta-title">Start Planning Your Assam<br>Trip Today</h2>
+				<p class="ae-cta-subtitle">Get a custom itinerary tailored to your travel dates, budget, and interests from our local Assam experts.</p>
+			</div>
+			<div class="ae-cta-actions">
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="ae-btn ae-btn-primary">Plan Your Trip &rarr;</a>
+				<a href="<?php echo esc_url( home_url( '/tour-packages/' ) ); ?>" class="ae-btn ae-btn-outline">Browse Packages</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- 9. FAQ Accordion (Same as Homepage) -->
+	<section class="ae-section ae-section-light ae-faq" aria-labelledby="ae-faq-heading">
 		<div class="ae-container">
-			<div class="ae-cta-card">
-				<div class="ae-cta-card__text">
-					<span class="ae-eyebrow ae-eyebrow--gold">READY TO EXPLORE?</span>
-					<h2>Start Planning Your Assam &amp; Northeast Journey</h2>
-					<p>Speak directly with our Guwahati travel specialists for a free, no-obligation custom itinerary.</p>
-				</div>
-				<div class="ae-cta-card__actions">
-					<a href="tel:+919127825344" class="ae-btn">Call / WhatsApp +91 91278 25344</a>
-					<a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="ae-btn ae-btn-outline">Get Free Consultation</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- 9. Clean Modern FAQ -->
-	<section class="ae-faq-modern">
-		<div class="ae-container ae-faq-modern__wrap">
 			<div class="ae-section-head">
-				<span class="ae-eyebrow">FAQ</span>
-				<h2 class="ae-section-title">Frequently Asked Questions</h2>
+				<span class="ae-eyebrow">TRAVEL HELP</span>
+				<h2 id="ae-faq-heading" class="ae-section-title">Frequently Asked Questions</h2>
+				<p class="ae-section-sub">Quick answers to common questions about Assam Explorer, custom packages, permits, and verified stays.</p>
 			</div>
-			<div class="ae-faq-list">
-				<details class="ae-faq-item" open>
-					<summary class="ae-faq-item__question">What is Assam Explorer?</summary>
-					<div class="ae-faq-item__answer">
-						<p>Assam Explorer is a Guwahati-based travel platform and tour specialist dedicated to helping travelers discover destinations, attractions, verified hotels, and custom tour packages across Assam and North East India.</p>
+
+			<div class="ae-faq-grid">
+				<div class="ae-faq-list">
+					<div class="ae-faq-item active">
+						<button type="button" class="ae-faq-question active" aria-expanded="true">
+							<span>What is Assam Explorer?</span>
+							<span class="ae-faq-icon" aria-hidden="true">+</span>
+						</button>
+						<div class="ae-faq-answer active">
+							<p>Assam Explorer is a Guwahati-based travel platform and tour specialist dedicated to helping travelers discover destinations, attractions, verified hotels, and custom tour packages across Assam and North East India.</p>
+						</div>
 					</div>
-				</details>
-				<details class="ae-faq-item">
-					<summary class="ae-faq-item__question">Do you offer customized Assam &amp; Northeast tour packages?</summary>
-					<div class="ae-faq-item__answer">
-						<p>Yes, we craft flexible and affordable itineraries covering Kaziranga, Majuli, Guwahati, Meghalaya, and Arunachal Pradesh for families, couples, and groups.</p>
+
+					<div class="ae-faq-item">
+						<button type="button" class="ae-faq-question" aria-expanded="false">
+							<span>Do you offer customized Assam &amp; Northeast tour packages?</span>
+							<span class="ae-faq-icon" aria-hidden="true">+</span>
+						</button>
+						<div class="ae-faq-answer">
+							<p>Yes, we craft flexible and affordable itineraries covering Kaziranga, Majuli, Guwahati, Meghalaya, and Arunachal Pradesh for families, couples, and groups.</p>
+						</div>
 					</div>
-				</details>
-				<details class="ae-faq-item">
-					<summary class="ae-faq-item__question">Can I book verified hotels and cabs through Assam Explorer?</summary>
-					<div class="ae-faq-item__answer">
-						<p>Yes, you can book verified hotels, eco-resorts, tea bungalows, and experienced local drivers with transparent pricing and 24/7 support.</p>
+
+					<div class="ae-faq-item">
+						<button type="button" class="ae-faq-question" aria-expanded="false">
+							<span>Can I book verified hotels and cabs through Assam Explorer?</span>
+							<span class="ae-faq-icon" aria-hidden="true">+</span>
+						</button>
+						<div class="ae-faq-answer">
+							<p>Yes, you can book verified hotels, eco-resorts, tea bungalows, and experienced local drivers with transparent pricing and 24/7 support.</p>
+						</div>
 					</div>
-				</details>
-				<details class="ae-faq-item">
-					<summary class="ae-faq-item__question">Do you assist with Inner Line Permits (ILP) and safari bookings?</summary>
-					<div class="ae-faq-item__answer">
-						<p>Yes, our local team handles Kaziranga jeep/elephant safari bookings as well as Inner Line Permits (ILP) required for Arunachal Pradesh, Nagaland, and Mizoram.</p>
+
+					<div class="ae-faq-item">
+						<button type="button" class="ae-faq-question" aria-expanded="false">
+							<span>Do you assist with Inner Line Permits (ILP) and safari bookings?</span>
+							<span class="ae-faq-icon" aria-hidden="true">+</span>
+						</button>
+						<div class="ae-faq-answer">
+							<p>Yes, our local team handles Kaziranga jeep/elephant safari bookings as well as Inner Line Permits (ILP) required for Arunachal Pradesh, Nagaland, and Mizoram.</p>
+						</div>
 					</div>
-				</details>
+				</div>
+
+				<div class="ae-faq-media">
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/about.jpg' ); ?>" alt="Scenic Assam travel landscape" loading="lazy">
+				</div>
 			</div>
 		</div>
 	</section>

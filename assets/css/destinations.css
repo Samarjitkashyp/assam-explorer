@@ -1,0 +1,769 @@
+/**
+ * Destinations Page Stylesheet for Assam Explorer
+ *
+ * Uses theme CSS custom properties from style.css:
+ * --ae-primary: #046bd2
+ * --ae-primary-hover: #045cb4
+ * --ae-dark: #1e293b
+ * --ae-black: #111111
+ * --ae-text: #334155
+ * --ae-bg-light: #F0F5FA
+ * --ae-white: #FFFFFF
+ * --ae-border: #D1D5DB
+ * Amber accents: #f59e0b / #d97706
+ */
+
+/* ==========================================================================
+   1. Shared Section & Typography Helpers
+   ========================================================================== */
+.ae-section {
+	padding: 88px 0;
+	background-color: var(--ae-white, #FFFFFF);
+	color: var(--ae-text, #334155);
+}
+
+.ae-section-light {
+	background-color: var(--ae-bg-light, #F0F5FA);
+}
+
+.ae-text-center {
+	text-align: center;
+}
+
+.ae-section-header {
+	max-width: 720px;
+	margin: 0 auto 48px;
+}
+
+.ae-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px;
+	margin-bottom: 14px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--ae-primary, #046bd2);
+	background-color: rgba(4, 107, 210, 0.08);
+	border: 1px solid rgba(4, 107, 210, 0.16);
+	border-radius: 999px;
+}
+
+.ae-section-title {
+	font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	color: var(--ae-black, #111111);
+	margin: 0 0 14px;
+}
+
+.ae-section-subtitle {
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: var(--ae-text, #334155);
+	margin: 0;
+}
+
+/* ==========================================================================
+   2. Destinations Hero Banner
+   ========================================================================== */
+.ae-dest-hero {
+	position: relative;
+	padding: 104px 0 108px;
+	background-color: #0b1324;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	color: var(--ae-white, #FFFFFF);
+	overflow: visible;
+}
+
+.ae-dest-hero__overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		135deg,
+		rgba(11, 19, 36, 0.84) 0%,
+		rgba(30, 41, 59, 0.72) 55%,
+		rgba(4, 107, 210, 0.48) 100%
+	);
+	pointer-events: none;
+}
+
+.ae-dest-hero__inner {
+	position: relative;
+	z-index: 2;
+	max-width: 860px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.ae-dest-hero__inner .ae-eyebrow,
+.ae-dest-hero__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 16px;
+	margin-bottom: 20px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #fde68a;
+	background-color: rgba(245, 158, 11, 0.16);
+	border: 1px solid rgba(245, 158, 11, 0.38);
+	border-radius: 999px;
+	backdrop-filter: blur(6px);
+}
+
+.ae-dest-hero__title {
+	font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--ae-white, #FFFFFF);
+	margin: 0 0 18px;
+}
+
+.ae-dest-hero__subtitle {
+	max-width: 660px;
+	margin: 0 auto;
+	font-size: clamp(1rem, 1.45vw, 1.14rem);
+	line-height: 1.7;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   3. Floating Quick Info Strip (.ae-dest-quickbar)
+   ========================================================================== */
+.ae-dest-quickbar-wrap {
+	position: relative;
+	z-index: 4;
+}
+
+.ae-dest-quickbar {
+	position: relative;
+	z-index: 4;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0;
+	max-width: 1120px;
+	margin: -44px auto 0;
+	background-color: var(--ae-white, #FFFFFF);
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	box-shadow:
+		0 18px 40px rgba(15, 23, 42, 0.09),
+		0 4px 12px rgba(30, 41, 59, 0.04);
+	overflow: hidden;
+}
+
+.ae-dest-quickbar__item,
+.ae-dest-quickbar > div {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	padding: 20px 24px;
+	border-right: 1px solid #e2e8f0;
+	transition: background-color var(--ae-transition, 0.25s ease);
+}
+
+.ae-dest-quickbar__item:last-child,
+.ae-dest-quickbar > div:last-child {
+	border-right: none;
+}
+
+.ae-dest-quickbar__item:hover,
+.ae-dest-quickbar > div:hover {
+	background-color: var(--ae-bg-light, #F0F5FA);
+}
+
+.ae-dest-quickbar__label,
+.ae-dest-quickbar span {
+	font-size: 0.76rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #d97706;
+}
+
+.ae-dest-quickbar__value,
+.ae-dest-quickbar strong {
+	font-family: var(--ae-font-slab);
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--ae-dark, #1e293b);
+}
+
+/* ==========================================================================
+   4. Destinations Catalog, Filters & 3-Column Card Grid
+   ========================================================================== */
+.ae-dest-catalog {
+	padding: 72px 0 92px;
+	background-color: var(--ae-white, #FFFFFF);
+}
+
+.ae-dest-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0 auto 40px;
+}
+
+.ae-dest-filter-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 22px;
+	font-family: var(--ae-font-sans);
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--ae-dark, #1e293b);
+	background-color: var(--ae-bg-light, #F0F5FA);
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	cursor: pointer;
+	transition:
+		background-color 0.22s ease,
+		color 0.22s ease,
+		border-color 0.22s ease,
+		transform 0.2s ease,
+		box-shadow 0.22s ease;
+}
+
+.ae-dest-filter-btn:hover {
+	background-color: #e2e8f0;
+	border-color: #cbd5e1;
+	transform: translateY(-1px);
+}
+
+.ae-dest-filter-btn.active {
+	background-color: var(--ae-dark, #1e293b);
+	border-color: var(--ae-dark, #1e293b);
+	color: var(--ae-white, #FFFFFF);
+	box-shadow: 0 8px 20px rgba(30, 41, 59, 0.18);
+}
+
+.ae-dest-filter-btn:focus-visible {
+	outline: 2px solid #f59e0b;
+	outline-offset: 2px;
+}
+
+.ae-dest-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+}
+
+.ae-dest-card {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--ae-white, #FFFFFF);
+	border: 1px solid #e2e8f0;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+	transition:
+		transform 0.28s ease,
+		box-shadow 0.28s ease,
+		border-color 0.28s ease;
+}
+
+.ae-dest-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(4, 107, 210, 0.28);
+	box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
+}
+
+.ae-dest-card.is-hidden {
+	display: none;
+}
+
+.ae-dest-card__media {
+	position: relative;
+	height: 220px;
+	overflow: hidden;
+	background-color: #0f172a;
+}
+
+.ae-dest-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.45s ease;
+}
+
+.ae-dest-card:hover .ae-dest-card__media img {
+	transform: scale(1.06);
+}
+
+.ae-dest-card__badge {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	font-size: 0.74rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #111111;
+	background-color: #f59e0b;
+	border-radius: 999px;
+	box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18);
+}
+
+.ae-dest-card__season {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	font-size: 0.74rem;
+	font-weight: 600;
+	color: var(--ae-dark, #1e293b);
+	background-color: rgba(255, 255, 255, 0.95);
+	border-radius: 999px;
+	box-shadow: 0 4px 12px rgba(17, 17, 17, 0.14);
+	backdrop-filter: blur(4px);
+}
+
+.ae-dest-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	padding: 22px 24px 24px;
+}
+
+.ae-dest-card__body h3 {
+	margin: 0 0 10px;
+	font-size: 1.24rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ae-dark, #1e293b);
+}
+
+.ae-dest-card__body p {
+	margin: 0 0 18px;
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: var(--ae-text, #334155);
+	flex: 1 1 auto;
+}
+
+.ae-dest-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 14px;
+	padding: 12px 0 16px;
+	margin-bottom: 16px;
+	border-top: 1px solid #e2e8f0;
+	border-bottom: 1px solid #e2e8f0;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--ae-dark, #1e293b);
+}
+
+.ae-dest-card__meta span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ae-text, #334155);
+}
+
+.ae-dest-card__meta strong {
+	color: #d97706;
+	font-weight: 700;
+}
+
+.ae-card-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 12px 20px;
+	font-family: var(--ae-font-sans);
+	font-size: 0.94rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--ae-white, #FFFFFF);
+	background-color: var(--ae-dark, #1e293b);
+	border: 1px solid var(--ae-dark, #1e293b);
+	border-radius: 999px;
+	text-decoration: none;
+	transition:
+		background-color 0.22s ease,
+		border-color 0.22s ease,
+		color 0.22s ease,
+		transform 0.2s ease,
+		box-shadow 0.22s ease;
+}
+
+.ae-card-cta:hover,
+.ae-card-cta:focus-visible {
+	background-color: var(--ae-primary, #046bd2);
+	border-color: var(--ae-primary, #046bd2);
+	color: var(--ae-white, #FFFFFF);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 18px rgba(4, 107, 210, 0.24);
+}
+
+/* ==========================================================================
+   5. Full-Width Sticky CTA Banner (1:1 Homepage / About Us)
+   ========================================================================== */
+.ae-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 18px;
+	margin-bottom: 22px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--ae-white, #FFFFFF);
+	background-color: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 999px;
+	backdrop-filter: blur(8px);
+}
+
+.ae-cta-banner {
+	position: relative;
+	padding: 112px 0;
+	background-color: var(--ae-dark, #1e293b);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.ae-cta-inner {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 28px;
+	padding: 0 20px;
+	background: transparent;
+	border-radius: 0;
+	color: var(--ae-white, #FFFFFF);
+	text-align: center;
+	box-shadow: none;
+}
+
+.ae-cta-text {
+	max-width: 720px;
+	margin: 0 auto;
+}
+
+.ae-cta-title {
+	margin: 0 0 12px;
+	font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+	font-weight: 700;
+	line-height: 1.22;
+	color: var(--ae-white, #FFFFFF);
+}
+
+.ae-cta-subtitle {
+	margin: 0;
+	font-size: 1.02rem;
+	line-height: 1.65;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.ae-cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+}
+
+.ae-cta-actions .ae-btn {
+	border-radius: 8px;
+	padding: 14px 30px;
+}
+
+.ae-cta-actions .ae-btn-outline {
+	color: var(--ae-white, #FFFFFF);
+	border-color: rgba(255, 255, 255, 0.7);
+}
+
+.ae-cta-actions .ae-btn-outline:hover,
+.ae-cta-actions .ae-btn-outline:focus-visible {
+	background-color: var(--ae-white, #FFFFFF);
+	border-color: var(--ae-white, #FFFFFF);
+	color: var(--ae-dark, #1e293b);
+}
+
+/* ==========================================================================
+   6. 2-Column FAQ Accordion (1:1 Homepage / About Us)
+   ========================================================================== */
+.ae-faq-grid {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	gap: 36px;
+	align-items: stretch;
+}
+
+.ae-faq-media {
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
+	min-height: 360px;
+}
+
+.ae-faq-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ae-faq-list {
+	width: 100%;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.ae-faq-item {
+	background-color: var(--ae-white, #FFFFFF);
+	border: 1px solid var(--ae-border, #D1D5DB);
+	border-radius: 0;
+	overflow: hidden;
+	box-shadow: 0 4px 14px rgba(17, 17, 17, 0.035);
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ae-faq-item.active,
+.ae-faq-item:hover {
+	border-color: rgba(4, 107, 210, 0.35);
+	box-shadow: 0 12px 28px rgba(17, 17, 17, 0.07);
+}
+
+.ae-faq-question {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	background: transparent;
+	border: 0;
+	text-align: left;
+	font-size: 1.04rem;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--ae-dark, #1e293b);
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.ae-faq-question:hover,
+.ae-faq-question.active {
+	color: var(--ae-primary, #046bd2);
+}
+
+.ae-faq-icon {
+	flex-shrink: 0;
+	width: 30px;
+	height: 30px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.25rem;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--ae-primary, #046bd2);
+	background-color: var(--ae-bg-light, #F0F5FA);
+	border-radius: 50%;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.ae-faq-question.active .ae-faq-icon {
+	background-color: #f59e0b;
+	color: #111111;
+	transform: rotate(45deg);
+}
+
+.ae-faq-answer {
+	max-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	padding: 0 24px;
+	font-size: 0.96rem;
+	line-height: 1.7;
+	color: var(--ae-text, #334155);
+	transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.ae-faq-answer.active {
+	max-height: 420px;
+	opacity: 1;
+	padding: 0 24px 22px;
+}
+
+.ae-faq-answer p {
+	margin: 0;
+}
+
+/* ==========================================================================
+   7. Responsive Breakpoints (992px, 768px, 640px, 480px)
+   ========================================================================== */
+@media (max-width: 992px) {
+	.ae-dest-quickbar {
+		grid-template-columns: repeat(2, 1fr);
+		margin: -36px 20px 0;
+	}
+
+	.ae-dest-quickbar__item,
+	.ae-dest-quickbar > div {
+		border-bottom: 1px solid #e2e8f0;
+	}
+
+	.ae-dest-quickbar__item:nth-child(2n),
+	.ae-dest-quickbar > div:nth-child(2n) {
+		border-right: none;
+	}
+
+	.ae-dest-quickbar__item:nth-last-child(-n+2),
+	.ae-dest-quickbar > div:nth-last-child(-n+2) {
+		border-bottom: none;
+	}
+
+	.ae-dest-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px;
+	}
+
+	.ae-faq-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ae-faq-media {
+		min-height: 280px;
+	}
+}
+
+@media (max-width: 768px) {
+	.ae-section {
+		padding: 56px 0;
+	}
+
+	.ae-section-header {
+		margin-bottom: 32px;
+	}
+
+	.ae-dest-hero {
+		padding: 72px 0 84px;
+	}
+
+	.ae-dest-catalog {
+		padding: 52px 0 64px;
+	}
+
+	.ae-dest-filters {
+		margin-bottom: 28px;
+	}
+
+	.ae-cta-banner {
+		padding: 72px 0;
+		background-attachment: scroll !important;
+	}
+
+	.ae-cta-inner {
+		padding: 0 20px;
+	}
+
+	.ae-faq-question {
+		padding: 18px 20px;
+		font-size: 0.98rem;
+	}
+
+	.ae-faq-answer {
+		padding: 0 20px;
+	}
+
+	.ae-faq-answer.active {
+		padding: 0 20px 18px;
+	}
+
+	.ae-faq-media {
+		min-height: 240px;
+	}
+}
+
+@media (max-width: 640px) {
+	.ae-dest-grid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+}
+
+@media (max-width: 480px) {
+	.ae-section {
+		padding: 44px 0;
+	}
+
+	.ae-dest-hero {
+		padding: 56px 0 72px;
+	}
+
+	.ae-dest-quickbar {
+		grid-template-columns: 1fr;
+		margin: -32px 16px 0;
+	}
+
+	.ae-dest-quickbar__item,
+	.ae-dest-quickbar > div {
+		padding: 16px 18px;
+		border-right: none;
+		border-bottom: 1px solid #e2e8f0;
+	}
+
+	.ae-dest-quickbar__item:last-child,
+	.ae-dest-quickbar > div:last-child {
+		border-bottom: none;
+	}
+
+	.ae-dest-filter-btn {
+		padding: 9px 16px;
+		font-size: 0.86rem;
+	}
+
+	.ae-dest-card__body {
+		padding: 18px 18px 20px;
+	}
+
+	.ae-cta-title br {
+		display: none;
+	}
+
+	.ae-cta-actions {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	.ae-cta-actions .ae-btn {
+		width: 100%;
+	}
+}
