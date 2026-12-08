@@ -425,18 +425,34 @@
 	padding: 36px;
 }
 
-.ae-sdest-quote-card--full .ae-sdest-quote-form {
+.ae-sdest-quote-card--full .ae-sdest-quote-form,
+.ae-sdest-quote-card--full .wpcf7-form {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
 }
 
-.ae-sdest-quote-form .ae-sdest-field-row--4 {
+.ae-sdest-quote-card--full .wpcf7-form p {
+	margin: 0;
+}
+
+.ae-sdest-quote-card--full .wpcf7-form br {
+	display: none;
+}
+
+.ae-sdest-quote-card--full .wpcf7-form-control-wrap {
+	display: block;
+	width: 100%;
+}
+
+.ae-sdest-quote-form .ae-sdest-field-row--4,
+.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--4 {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 16px;
 }
 
-.ae-sdest-quote-form .ae-sdest-field-row--3-wide {
+.ae-sdest-quote-form .ae-sdest-field-row--3-wide,
+.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--3-wide {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
 	align-items: start;
@@ -444,7 +460,9 @@
 
 @media (max-width: 992px) {
 	.ae-sdest-quote-form .ae-sdest-field-row--4,
-	.ae-sdest-quote-form .ae-sdest-field-row--3-wide {
+	.ae-sdest-quote-form .ae-sdest-field-row--3-wide,
+	.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--4,
+	.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--3-wide {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
@@ -454,7 +472,9 @@
 		padding: 24px 18px;
 	}
 	.ae-sdest-quote-form .ae-sdest-field-row--4,
-	.ae-sdest-quote-form .ae-sdest-field-row--3-wide {
+	.ae-sdest-quote-form .ae-sdest-field-row--3-wide,
+	.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--4,
+	.ae-sdest-quote-card--full .wpcf7-form .ae-sdest-field-row--3-wide {
 		grid-template-columns: 1fr;
 	}
 }
@@ -1023,6 +1043,7 @@
 
 .ae-sdest-quote-submit,
 .ae-sdest-quote-card button[type="submit"],
+.ae-sdest-quote-card input[type="submit"],
 .ae-sdest-quote-card .ae-btn-amber {
 	display: inline-flex;
 	align-items: center;

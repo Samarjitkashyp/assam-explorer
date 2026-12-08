@@ -1046,6 +1046,33 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 			</div>
 
 			<div id="ae-sdest-inquiry" class="ae-sdest-quote-card ae-sdest-quote-card--full">
+				<?php
+				$ae_cf7_id = 0;
+				if ( shortcode_exists( 'contact-form-7' ) ) {
+					$ae_cf7_forms = get_posts( array(
+						'post_type'      => 'wpcf7_contact_form',
+						'post_status'    => 'publish',
+						'posts_per_page' => 10,
+						'orderby'        => 'date',
+						'order'          => 'DESC',
+					) );
+					if ( ! empty( $ae_cf7_forms ) ) {
+						foreach ( $ae_cf7_forms as $ae_cf7_form ) {
+							if ( false !== stripos( $ae_cf7_form->post_title, 'destination' ) || false !== stripos( $ae_cf7_form->post_title, 'trip' ) || false !== stripos( $ae_cf7_form->post_title, 'quote' ) ) {
+								$ae_cf7_id = (int) $ae_cf7_form->ID;
+								break;
+							}
+						}
+						if ( ! $ae_cf7_id ) {
+							$ae_cf7_id = (int) $ae_cf7_forms[0]->ID;
+						}
+					}
+				}
+
+				if ( $ae_cf7_id ) :
+					echo do_shortcode( '[contact-form-7 id="' . $ae_cf7_id . '"]' );
+				else :
+				?>
 				<form class="ae-sdest-quote-form" id="ae-sdest-quote-form" action="#ae-sdest-inquiry" method="post">
 					<input type="hidden" name="destination" value="<?php echo esc_attr( $ae_dest['name'] ); ?>">
 
@@ -1162,6 +1189,7 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 					<button type="submit" class="ae-btn ae-btn-primary ae-sdest-quote-submit"><?php esc_html_e( 'Get Free Quote →', 'assam-explorer' ); ?></button>
 							<p class="ae-sdest-quote-status" id="ae-sdest-quote-status" aria-live="polite" hidden></p>
 						</form>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>
