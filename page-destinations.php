@@ -28,26 +28,66 @@ $ae_img_uri = get_template_directory_uri() . '/assets/images/';
 		</div>
 	</section>
 
-	<!-- Quick Info Strip -->
-	<section class="ae-dest-quickbar-section" aria-label="Assam Travel Quick Info">
+	<!-- Big Travel Agency Filter & Search Bar -->
+	<section class="ae-dest-quickbar-section" aria-label="<?php esc_attr_e( 'Destination Filter & Search Bar', 'assam-explorer' ); ?>">
 		<div class="ae-container">
-			<div class="ae-dest-quickbar">
-				<div class="ae-dest-quickbar__item">
-					<span class="ae-dest-quickbar__label">Best Time</span>
-					<strong class="ae-dest-quickbar__value">Oct &ndash; Mar</strong>
-				</div>
-				<div class="ae-dest-quickbar__item">
-					<span class="ae-dest-quickbar__label">Budget</span>
-					<strong class="ae-dest-quickbar__value">From &#8377;8,500</strong>
-				</div>
-				<div class="ae-dest-quickbar__item">
-					<span class="ae-dest-quickbar__label">Ideal Stay</span>
-					<strong class="ae-dest-quickbar__value">3&ndash;5 Days</strong>
-				</div>
-				<div class="ae-dest-quickbar__item">
-					<span class="ae-dest-quickbar__label">Region</span>
-					<strong class="ae-dest-quickbar__value">Assam &amp; Northeast</strong>
-				</div>
+			<div class="ae-sdest-searchbar-card">
+				<form class="ae-sdest-searchbar" method="get" action="<?php echo esc_url( remove_query_arg( 'dest', assam_explorer_get_single_destination_url( 'kamrup-metropolitan' ) ) ); ?>">
+					<div class="ae-sdest-searchbar__field">
+						<label for="ae-filter-dest">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+							<span><?php esc_html_e( 'Destination', 'assam-explorer' ); ?></span>
+						</label>
+						<select id="ae-filter-dest" name="dest">
+							<option value="kamrup-metropolitan"><?php esc_html_e( 'Kamrup Metropolitan (Guwahati)', 'assam-explorer' ); ?></option>
+							<option value="kamrup-rural"><?php esc_html_e( 'Kamrup (Rural) – Chandubi & Hajo', 'assam-explorer' ); ?></option>
+							<option value="jorhat"><?php esc_html_e( 'Jorhat – Tea Gardens & Heritage', 'assam-explorer' ); ?></option>
+							<option value="sivasagar"><?php esc_html_e( 'Sivasagar – Ahom Monuments', 'assam-explorer' ); ?></option>
+							<option value="majuli"><?php esc_html_e( 'Majuli – River Island', 'assam-explorer' ); ?></option>
+							<option value="kaziranga"><?php esc_html_e( 'Kaziranga & Pobitora Wildlife', 'assam-explorer' ); ?></option>
+						</select>
+					</div>
+
+					<div class="ae-sdest-searchbar__field">
+						<label for="ae-filter-season">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+							<span><?php esc_html_e( 'Travel Season', 'assam-explorer' ); ?></span>
+						</label>
+						<select id="ae-filter-season" name="season">
+							<option value="oct-apr"><?php esc_html_e( 'Oct – Apr (Best Time)', 'assam-explorer' ); ?></option>
+							<option value="mar-may"><?php esc_html_e( 'Mar – May (Spring)', 'assam-explorer' ); ?></option>
+							<option value="jun-sep"><?php esc_html_e( 'Jun – Sep (Monsoon)', 'assam-explorer' ); ?></option>
+						</select>
+					</div>
+
+					<div class="ae-sdest-searchbar__field">
+						<label for="ae-filter-duration">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+							<span><?php esc_html_e( 'Ideal Duration', 'assam-explorer' ); ?></span>
+						</label>
+						<select id="ae-filter-duration" name="duration">
+							<option value="1-2"><?php esc_html_e( '1–2 Days (Weekend)', 'assam-explorer' ); ?></option>
+							<option value="2-3" selected><?php esc_html_e( '2–3 Days (Standard)', 'assam-explorer' ); ?></option>
+							<option value="3-5"><?php esc_html_e( '3–5 Days (Extended)', 'assam-explorer' ); ?></option>
+						</select>
+					</div>
+
+					<div class="ae-sdest-searchbar__field">
+						<label for="ae-filter-budget">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
+							<span><?php esc_html_e( 'Budget Range', 'assam-explorer' ); ?></span>
+						</label>
+						<select id="ae-filter-budget" name="budget">
+							<option value="under-10k"><?php esc_html_e( 'From ₹8,500', 'assam-explorer' ); ?></option>
+							<option value="10k-15k"><?php esc_html_e( '₹10,000 – ₹15,000', 'assam-explorer' ); ?></option>
+							<option value="15k-plus"><?php esc_html_e( '₹15,000+ (Luxury)', 'assam-explorer' ); ?></option>
+						</select>
+					</div>
+
+					<div class="ae-sdest-searchbar__action">
+						<button type="submit" class="ae-btn ae-btn-primary ae-sdest-searchbar__btn"><?php esc_html_e( 'Explore Guide', 'assam-explorer' ); ?> &rarr;</button>
+					</div>
+				</form>
 			</div>
 		</div>
 	</section>

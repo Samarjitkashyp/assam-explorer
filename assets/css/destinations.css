@@ -767,3 +767,106 @@
 		width: 100%;
 	}
 }
+
+/* Big Travel Agency Filter & Search Bar */
+.ae-dest-quickbar-section {
+	position: relative;
+	z-index: 4;
+	margin-top: -48px;
+}
+
+.ae-sdest-searchbar-card {
+	background-color: var(--ae-white, #FFFFFF);
+	border: 1px solid #e2e8f0;
+	border-radius: 20px;
+	box-shadow:
+		0 22px 48px rgba(15, 23, 42, 0.12),
+		0 4px 12px rgba(15, 23, 42, 0.05);
+	overflow: hidden;
+}
+
+.ae-sdest-searchbar {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr) auto;
+	align-items: center;
+	gap: 0;
+	padding: 12px 14px;
+}
+
+.ae-sdest-searchbar__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 18px;
+	border-right: 1px solid #e2e8f0;
+}
+
+.ae-sdest-searchbar__field:nth-child(4) {
+	border-right: none;
+}
+
+.ae-sdest-searchbar__field label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #d97706;
+}
+
+.ae-sdest-searchbar__field select {
+	width: 100%;
+	border: none;
+	background: transparent;
+	font-family: var(--ae-font-sans);
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--ae-dark, #1e293b);
+	padding: 2px 0;
+	cursor: pointer;
+	outline: none;
+}
+
+.ae-sdest-searchbar__action {
+	padding-left: 10px;
+}
+
+.ae-sdest-searchbar__btn {
+	white-space: nowrap;
+	padding: 14px 24px;
+	border-radius: 12px;
+}
+
+@media (max-width: 1024px) {
+	.ae-sdest-searchbar {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px;
+	}
+	.ae-sdest-searchbar__field {
+		border-right: none;
+		border-bottom: 1px solid #e2e8f0;
+		padding: 10px 14px;
+	}
+	.ae-sdest-searchbar__action {
+		grid-column: span 2;
+		padding-left: 0;
+		padding-top: 6px;
+	}
+	.ae-sdest-searchbar__btn {
+		width: 100%;
+	}
+}
+
+@media (max-width: 640px) {
+	.ae-dest-quickbar-section {
+		margin-top: -32px;
+	}
+	.ae-sdest-searchbar {
+		grid-template-columns: 1fr;
+	}
+	.ae-sdest-searchbar__action {
+		grid-column: span 1;
+	}
+}

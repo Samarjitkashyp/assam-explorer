@@ -668,7 +668,7 @@ $ae_destinations = array(
 );
 
 $ae_dest_slug = isset( $_GET['dest'] ) ? sanitize_key( wp_unslash( $_GET['dest'] ) ) : '';
-if ( ! $ae_dest_slug && is_singular( 'destination' ) ) {
+if ( ! $ae_dest_slug && is_singular( array( 'destination', 'top_attraction' ) ) ) {
 	$ae_post_slug = get_post_field( 'post_name', get_the_ID() );
 	$ae_dest_slug = isset( $ae_destinations[ $ae_post_slug ] ) ? $ae_post_slug : 'kamrup-metropolitan';
 }
@@ -680,7 +680,7 @@ $ae_dest     = $ae_destinations[ $ae_dest_slug ];
 $ae_hero_bg  = $ae_img_uri . $ae_dest['hero_image'];
 
 $ae_custom_overview_html = '';
-if ( is_singular( 'destination' ) ) {
+if ( is_singular( array( 'destination', 'top_attraction' ) ) ) {
 	$ae_post_id    = get_the_ID();
 	$ae_post_title = get_the_title( $ae_post_id );
 	if ( $ae_post_title ) {
@@ -696,7 +696,8 @@ if ( is_singular( 'destination' ) ) {
 	if ( has_excerpt( $ae_post_id ) ) {
 		$ae_dest['subtitle'] = get_the_excerpt( $ae_post_id );
 	}
-	$ae_terms = get_the_terms( $ae_post_id, 'destination_category' );
+	$ae_tax   = is_singular( 'top_attraction' ) ? 'attraction_category' : 'destination_category';
+	$ae_terms = get_the_terms( $ae_post_id, $ae_tax );
 	if ( ! empty( $ae_terms ) && ! is_wp_error( $ae_terms ) ) {
 		$ae_dest['category'] = $ae_terms[0]->name;
 	}
@@ -797,15 +798,6 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 	<section class="ae-sdest-hero" style="background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.62) 55%, rgba(15, 23, 42, 0.82) 100%), url('<?php echo esc_url( $ae_hero_bg ); ?>');">
 		<div class="ae-sdest-hero__overlay"></div>
 		<div class="ae-container ae-sdest-hero__inner">
-			<nav class="ae-sdest-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'assam-explorer' ); ?>">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'assam-explorer' ); ?></a>
-				<span aria-hidden="true">/</span>
-				<a href="<?php echo esc_url( home_url( '/destinations/' ) ); ?>"><?php esc_html_e( 'Destinations', 'assam-explorer' ); ?></a>
-				<span aria-hidden="true">/</span>
-				<span aria-current="page"><?php echo esc_html( $ae_dest['name'] ); ?></span>
-			</nav>
-
-			<span class="ae-sdest-pill"><?php echo esc_html( $ae_dest['category'] ); ?></span>
 			<h1 class="ae-sdest-hero__title"><?php echo esc_html( $ae_dest['name'] ); ?></h1>
 			<p class="ae-sdest-hero__subtitle"><?php echo esc_html( $ae_dest['subtitle'] ); ?></p>
 
@@ -816,71 +808,7 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 		</div>
 	</section>
 
-	<!-- 2. Floating 4-Card Quick Facts Strip -->
-	<!-- 2. Big Travel Agency Filter & Search Bar + Quick Facts -->
-	<section class="ae-sdest-facts-wrap" aria-label="<?php esc_attr_e( 'Destination Filter & Search Bar', 'assam-explorer' ); ?>">
-		<div class="ae-container">
-			<div class="ae-sdest-searchbar-card">
-				<form class="ae-sdest-searchbar" method="get" action="">
-					<div class="ae-sdest-searchbar__field">
-						<label for="ae-filter-dest">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-							<span><?php esc_html_e( 'Destination', 'assam-explorer' ); ?></span>
-						</label>
-						<select id="ae-filter-dest" name="dest">
-							<?php foreach ( $ae_destinations as $slug => $item ) : ?>
-								<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $ae_dest_key, $slug ); ?>>
-									<?php echo esc_html( $item['short_name'] ); ?>
-								</option>
-							<?php endforeach; ?>
-						</select>
-					</div>
-
-					<div class="ae-sdest-searchbar__field">
-						<label for="ae-filter-season">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-							<span><?php esc_html_e( 'Travel Season', 'assam-explorer' ); ?></span>
-						</label>
-						<select id="ae-filter-season" name="season">
-							<option value="oct-apr"><?php esc_html_e( 'Oct – Apr (Best Time)', 'assam-explorer' ); ?></option>
-							<option value="mar-may"><?php esc_html_e( 'Mar – May (Spring)', 'assam-explorer' ); ?></option>
-							<option value="jun-sep"><?php esc_html_e( 'Jun – Sep (Monsoon)', 'assam-explorer' ); ?></option>
-						</select>
-					</div>
-
-					<div class="ae-sdest-searchbar__field">
-						<label for="ae-filter-duration">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-							<span><?php esc_html_e( 'Ideal Duration', 'assam-explorer' ); ?></span>
-						</label>
-						<select id="ae-filter-duration" name="duration">
-							<option value="1-2"><?php esc_html_e( '1–2 Days (Weekend)', 'assam-explorer' ); ?></option>
-							<option value="2-3" selected><?php esc_html_e( '2–3 Days (Standard)', 'assam-explorer' ); ?></option>
-							<option value="3-5"><?php esc_html_e( '3–5 Days (Extended)', 'assam-explorer' ); ?></option>
-						</select>
-					</div>
-
-					<div class="ae-sdest-searchbar__field">
-						<label for="ae-filter-budget">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
-							<span><?php esc_html_e( 'Budget Range', 'assam-explorer' ); ?></span>
-						</label>
-						<select id="ae-filter-budget" name="budget">
-							<option value="under-10k"><?php esc_html_e( 'From ₹8,500', 'assam-explorer' ); ?></option>
-							<option value="10k-15k"><?php esc_html_e( '₹10,000 – ₹15,000', 'assam-explorer' ); ?></option>
-							<option value="15k-plus"><?php esc_html_e( '₹15,000+ (Luxury)', 'assam-explorer' ); ?></option>
-						</select>
-					</div>
-
-					<div class="ae-sdest-searchbar__action">
-						<button type="submit" class="ae-btn ae-btn-primary ae-sdest-searchbar__btn"><?php esc_html_e( 'Explore Guide', 'assam-explorer' ); ?> &rarr;</button>
-					</div>
-				</form>
-			</div>
-		</div>
-	</section>
-
-	<!-- 3. 2-Column Main Content + Sticky Inquiry Sidebar -->
+	<!-- 3. Main Content -->
 	<section class="ae-section ae-sdest-body">
 		<div class="ae-container">
 			<div class="ae-sdest-layout">
@@ -949,31 +877,92 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 								<button type="button" class="ae-spots-arrow" data-dir="next" aria-label="<?php esc_attr_e( 'Next attraction', 'assam-explorer' ); ?>">&rarr;</button>
 							</div>
 						</div>
+						<?php
+						$ae_related_attractions = array();
+						$ae_selected_attr_ids   = ( isset( $ae_post_id ) && $ae_post_id ) ? get_post_meta( $ae_post_id, '_ae_related_attraction_ids', true ) : array();
+						$ae_selected_attr_ids   = is_array( $ae_selected_attr_ids ) ? array_values( array_filter( array_map( 'absint', $ae_selected_attr_ids ) ) ) : array();
+
+						if ( ! empty( $ae_selected_attr_ids ) ) {
+							$ae_related_attractions = get_posts( array(
+								'post_type'      => 'top_attraction',
+								'post_status'    => 'publish',
+								'post__in'       => $ae_selected_attr_ids,
+								'orderby'        => 'post__in',
+								'posts_per_page' => -1,
+							) );
+						} else {
+							$ae_related_attractions = get_posts( array(
+								'post_type'      => 'top_attraction',
+								'post_status'    => 'publish',
+								'posts_per_page' => 6,
+								'orderby'        => 'date',
+								'order'          => 'DESC',
+							) );
+						}
+						?>
 						<div class="ae-sdest-spots-grid">
-							<?php foreach ( $ae_dest['attractions'] as $ae_spot ) : ?>
-								<article class="ae-sdest-spot-card">
-									<div class="ae-sdest-spot-card__media">
-										<img src="<?php echo esc_url( $ae_img_uri . $ae_spot['image'] ); ?>" alt="<?php echo esc_attr( $ae_spot['name'] ); ?>" loading="lazy">
-										<span class="ae-sdest-spot-card__tag"><?php echo esc_html( $ae_spot['tag'] ); ?></span>
-										<span class="ae-sdest-spot-card__rating">&#9733; <?php echo esc_html( ! empty( $ae_spot['rating'] ) ? $ae_spot['rating'] : '4.8' ); ?></span>
-									</div>
-									<div class="ae-sdest-spot-card__body">
-										<h3><?php echo esc_html( $ae_spot['name'] ); ?></h3>
-										<p><?php echo esc_html( $ae_spot['desc'] ); ?></p>
-										<div class="ae-spot-meta">
-											<span>
-												<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-												<?php echo esc_html( ! empty( $ae_spot['timing'] ) ? $ae_spot['timing'] : '6:00 AM – 6:00 PM' ); ?>
-											</span>
-											<span>
-												<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-												<?php echo esc_html( $ae_dest['short_name'] ); ?>
-											</span>
+							<?php if ( ! empty( $ae_related_attractions ) ) : ?>
+								<?php foreach ( $ae_related_attractions as $ae_attr_post ) :
+									$ae_attr_id       = $ae_attr_post->ID;
+									$ae_attr_img      = has_post_thumbnail( $ae_attr_id ) ? get_the_post_thumbnail_url( $ae_attr_id, 'large' ) : $ae_img_uri . 'kamrup.jpg';
+									$ae_attr_terms    = get_the_terms( $ae_attr_id, 'attraction_category' );
+									$ae_attr_tag      = ( ! empty( $ae_attr_terms ) && ! is_wp_error( $ae_attr_terms ) ) ? $ae_attr_terms[0]->name : __( 'Top Attraction', 'assam-explorer' );
+									$ae_attr_raw_desc = has_excerpt( $ae_attr_id ) ? get_the_excerpt( $ae_attr_id ) : wp_strip_all_tags( $ae_attr_post->post_content );
+									$ae_attr_desc     = $ae_attr_raw_desc ? wp_trim_words( $ae_attr_raw_desc, 18, '...' ) : __( 'Explore timings, highlights, and travel connectivity for this Assam attraction.', 'assam-explorer' );
+									$ae_attr_timing   = trim( (string) get_post_meta( $ae_attr_id, '_ae_attr_timings', true ) );
+									$ae_attr_loc      = trim( (string) get_post_meta( $ae_attr_id, '_ae_attr_location', true ) );
+									?>
+									<article class="ae-sdest-spot-card">
+										<div class="ae-sdest-spot-card__media">
+											<a href="<?php echo esc_url( get_permalink( $ae_attr_id ) ); ?>">
+												<img src="<?php echo esc_url( $ae_attr_img ); ?>" alt="<?php echo esc_attr( $ae_attr_post->post_title ); ?>" loading="lazy">
+											</a>
+											<span class="ae-sdest-spot-card__tag"><?php echo esc_html( $ae_attr_tag ); ?></span>
+											<span class="ae-sdest-spot-card__rating">&#9733; 4.8</span>
 										</div>
-										<a href="#ae-sdest-inquiry" class="ae-spot-cta"><?php esc_html_e( 'Include in My Trip', 'assam-explorer' ); ?> &rarr;</a>
-									</div>
-								</article>
-							<?php endforeach; ?>
+										<div class="ae-sdest-spot-card__body">
+											<h3><a href="<?php echo esc_url( get_permalink( $ae_attr_id ) ); ?>" style="color:inherit;text-decoration:none;"><?php echo esc_html( $ae_attr_post->post_title ); ?></a></h3>
+											<p><?php echo esc_html( $ae_attr_desc ); ?></p>
+											<div class="ae-spot-meta">
+												<span>
+													<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+													<?php echo esc_html( '' !== $ae_attr_timing ? $ae_attr_timing : '6:00 AM – 6:00 PM' ); ?>
+												</span>
+												<span>
+													<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+													<?php echo esc_html( '' !== $ae_attr_loc ? $ae_attr_loc : $ae_dest['short_name'] ); ?>
+												</span>
+											</div>
+											<a href="<?php echo esc_url( get_permalink( $ae_attr_id ) ); ?>" class="ae-spot-cta"><?php esc_html_e( 'Explore Attraction', 'assam-explorer' ); ?> &rarr;</a>
+										</div>
+									</article>
+								<?php endforeach; ?>
+							<?php else : ?>
+								<?php foreach ( $ae_dest['attractions'] as $ae_spot ) : ?>
+									<article class="ae-sdest-spot-card">
+										<div class="ae-sdest-spot-card__media">
+											<img src="<?php echo esc_url( $ae_img_uri . $ae_spot['image'] ); ?>" alt="<?php echo esc_attr( $ae_spot['name'] ); ?>" loading="lazy">
+											<span class="ae-sdest-spot-card__tag"><?php echo esc_html( $ae_spot['tag'] ); ?></span>
+											<span class="ae-sdest-spot-card__rating">&#9733; <?php echo esc_html( ! empty( $ae_spot['rating'] ) ? $ae_spot['rating'] : '4.8' ); ?></span>
+										</div>
+										<div class="ae-sdest-spot-card__body">
+											<h3><?php echo esc_html( $ae_spot['name'] ); ?></h3>
+											<p><?php echo esc_html( $ae_spot['desc'] ); ?></p>
+											<div class="ae-spot-meta">
+												<span>
+													<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+													<?php echo esc_html( ! empty( $ae_spot['timing'] ) ? $ae_spot['timing'] : '6:00 AM – 6:00 PM' ); ?>
+												</span>
+												<span>
+													<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+													<?php echo esc_html( $ae_dest['short_name'] ); ?>
+												</span>
+											</div>
+											<a href="#ae-sdest-inquiry" class="ae-spot-cta"><?php esc_html_e( 'Include in My Trip', 'assam-explorer' ); ?> &rarr;</a>
+										</div>
+									</article>
+								<?php endforeach; ?>
+							<?php endif; ?>
 						</div>
 					</div>
 
@@ -992,7 +981,7 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 										<span class="ae-itinerary-arrow" aria-hidden="true">+</span>
 									</button>
 									<div class="ae-itinerary-panel <?php echo $ae_is_open ? 'active' : ''; ?>">
-										<p><?php echo esc_html( $ae_step['desc'] ); ?></p>
+										<?php echo wp_kses_post( wpautop( $ae_step['desc'] ) ); ?>
 									</div>
 								</div>
 							<?php endforeach; ?>
@@ -1186,31 +1175,80 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 				<p class="ae-section-sub"><?php esc_html_e( 'Pair this destination with nearby tea estates, river islands, and wildlife reserves across Assam.', 'assam-explorer' ); ?></p>
 			</div>
 
+			<?php
+			$ae_related_dest_posts = get_posts( array(
+				'post_type'      => 'destination',
+				'post_status'    => 'publish',
+				'posts_per_page' => 3,
+				'post__not_in'   => ( isset( $ae_post_id ) && $ae_post_id ) ? array( (int) $ae_post_id ) : array(),
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			) );
+			?>
 			<div class="ae-related-grid">
-				<?php foreach ( $ae_related_destinations as $ae_rel_slug => $ae_rel ) : ?>
-					<article class="ae-related-card">
-						<div class="ae-related-card__media">
-							<img src="<?php echo esc_url( $ae_img_uri . $ae_rel['hero_image'] ); ?>" alt="<?php echo esc_attr( $ae_rel['name'] ); ?>" loading="lazy">
-							<span class="ae-related-card__badge"><?php echo esc_html( $ae_rel['category'] ); ?></span>
-							<span class="ae-related-card__season"><?php echo esc_html( $ae_rel['best_time'] ); ?></span>
-						</div>
-						<div class="ae-related-card__body">
-							<h3><?php echo esc_html( $ae_rel['name'] ); ?></h3>
-							<p><?php echo esc_html( $ae_rel['subtitle'] ); ?></p>
-							<div class="ae-spot-meta">
-								<span>
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-									<?php echo esc_html( $ae_rel['duration'] ); ?>
-								</span>
-								<span>
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
-									<?php echo esc_html( $ae_rel['budget'] ); ?>
-								</span>
+				<?php if ( ! empty( $ae_related_dest_posts ) ) : ?>
+					<?php foreach ( $ae_related_dest_posts as $ae_rel_post ) :
+						$ae_rel_id       = $ae_rel_post->ID;
+						$ae_rel_img      = has_post_thumbnail( $ae_rel_id ) ? get_the_post_thumbnail_url( $ae_rel_id, 'large' ) : $ae_img_uri . 'kamrup.jpg';
+						$ae_rel_terms    = get_the_terms( $ae_rel_id, 'destination_category' );
+						$ae_rel_cat      = ( ! empty( $ae_rel_terms ) && ! is_wp_error( $ae_rel_terms ) ) ? $ae_rel_terms[0]->name : __( 'Assam Destination', 'assam-explorer' );
+						$ae_rel_best     = trim( (string) get_post_meta( $ae_rel_id, '_ae_best_time', true ) );
+						$ae_rel_dur      = trim( (string) get_post_meta( $ae_rel_id, '_ae_duration', true ) );
+						$ae_rel_budget   = trim( (string) get_post_meta( $ae_rel_id, '_ae_budget', true ) );
+						$ae_rel_raw_desc = has_excerpt( $ae_rel_id ) ? get_the_excerpt( $ae_rel_id ) : wp_strip_all_tags( $ae_rel_post->post_content );
+						$ae_rel_desc     = $ae_rel_raw_desc ? wp_trim_words( $ae_rel_raw_desc, 16, '...' ) : __( 'Explore curated itineraries, landmarks, and travel tips for this Assam destination.', 'assam-explorer' );
+						?>
+						<article class="ae-related-card">
+							<div class="ae-related-card__media">
+								<a href="<?php echo esc_url( get_permalink( $ae_rel_id ) ); ?>">
+									<img src="<?php echo esc_url( $ae_rel_img ); ?>" alt="<?php echo esc_attr( $ae_rel_post->post_title ); ?>" loading="lazy">
+								</a>
+								<span class="ae-related-card__badge"><?php echo esc_html( $ae_rel_cat ); ?></span>
+								<span class="ae-related-card__season"><?php echo esc_html( '' !== $ae_rel_best ? $ae_rel_best : 'Oct – Apr' ); ?></span>
 							</div>
-							<a href="<?php echo esc_url( assam_explorer_get_single_destination_url( $ae_rel_slug ) ); ?>" class="ae-spot-cta"><?php esc_html_e( 'Explore Guide', 'assam-explorer' ); ?> &rarr;</a>
-						</div>
-					</article>
-				<?php endforeach; ?>
+							<div class="ae-related-card__body">
+								<h3><a href="<?php echo esc_url( get_permalink( $ae_rel_id ) ); ?>" style="color:inherit;text-decoration:none;"><?php echo esc_html( $ae_rel_post->post_title ); ?></a></h3>
+								<p><?php echo esc_html( $ae_rel_desc ); ?></p>
+								<div class="ae-spot-meta">
+									<span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+										<?php echo esc_html( '' !== $ae_rel_dur ? $ae_rel_dur : '2–3 Days' ); ?>
+									</span>
+									<span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
+										<?php echo esc_html( '' !== $ae_rel_budget ? $ae_rel_budget : '₹8,000+' ); ?>
+									</span>
+								</div>
+								<a href="<?php echo esc_url( get_permalink( $ae_rel_id ) ); ?>" class="ae-spot-cta"><?php esc_html_e( 'Explore Guide', 'assam-explorer' ); ?> &rarr;</a>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				<?php else : ?>
+					<?php foreach ( $ae_related_destinations as $ae_rel_slug => $ae_rel ) : ?>
+						<article class="ae-related-card">
+							<div class="ae-related-card__media">
+								<img src="<?php echo esc_url( $ae_img_uri . $ae_rel['hero_image'] ); ?>" alt="<?php echo esc_attr( $ae_rel['name'] ); ?>" loading="lazy">
+								<span class="ae-related-card__badge"><?php echo esc_html( $ae_rel['category'] ); ?></span>
+								<span class="ae-related-card__season"><?php echo esc_html( $ae_rel['best_time'] ); ?></span>
+							</div>
+							<div class="ae-related-card__body">
+								<h3><?php echo esc_html( $ae_rel['name'] ); ?></h3>
+								<p><?php echo esc_html( $ae_rel['subtitle'] ); ?></p>
+								<div class="ae-spot-meta">
+									<span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+										<?php echo esc_html( $ae_rel['duration'] ); ?>
+									</span>
+									<span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3a4 4 0 0 0 0-8"/></svg>
+										<?php echo esc_html( $ae_rel['budget'] ); ?>
+									</span>
+								</div>
+								<a href="<?php echo esc_url( assam_explorer_get_single_destination_url( $ae_rel_slug ) ); ?>" class="ae-spot-cta"><?php esc_html_e( 'Explore Guide', 'assam-explorer' ); ?> &rarr;</a>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>
@@ -1269,11 +1307,30 @@ foreach ( $ae_destinations as $ae_rel_key => $ae_rel_item ) {
 								<span class="ae-faq-icon" aria-hidden="true">+</span>
 							</button>
 							<div class="ae-faq-answer <?php echo $ae_f_open ? 'active' : ''; ?>">
-								<p><?php echo esc_html( $ae_f_item['a'] ); ?></p>
+								<?php echo wp_kses_post( wpautop( $ae_f_item['a'] ) ); ?>
 							</div>
 						</div>
 					<?php endforeach; ?>
 				</div>
+				<?php
+				$ae_faq_schema_entities = array();
+				foreach ( $ae_faq_items as $ae_s_item ) {
+					if ( '' === trim( $ae_s_item['q'] ) || '' === trim( $ae_s_item['a'] ) ) {
+						continue;
+					}
+					$ae_faq_schema_entities[] = array(
+						'@type'          => 'Question',
+						'name'           => wp_strip_all_tags( $ae_s_item['q'] ),
+						'acceptedAnswer' => array(
+							'@type' => 'Answer',
+							'text'  => wp_strip_all_tags( $ae_s_item['a'] ),
+						),
+					);
+				}
+				if ( ! empty( $ae_faq_schema_entities ) ) :
+					?>
+					<script type="application/ld+json"><?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $ae_faq_schema_entities ) ); ?></script>
+				<?php endif; ?>
 
 				<div class="ae-faq-media">
 					<img src="<?php echo esc_url( $ae_img_uri . 'about.jpg' ); ?>" alt="Scenic Assam travel landscape" loading="lazy">
