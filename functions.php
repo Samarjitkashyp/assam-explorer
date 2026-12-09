@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASSAM_EXPLORER_VERSION', '11.0.0' );
+define( 'ASSAM_EXPLORER_VERSION', '11.0.1' );
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
