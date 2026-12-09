@@ -29,6 +29,17 @@
       return;
     }
 
+    function resetMobileSubmenus() {
+      var openItems = drawer.querySelectorAll('.menu-item-has-children.is-open');
+      openItems.forEach(function (item) {
+        item.classList.remove('is-open');
+        var link = item.querySelector(':scope > a');
+        if (link) {
+          link.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
     function openDrawer() {
       drawer.classList.add('is-open');
       toggleBtn.setAttribute('aria-expanded', 'true');
@@ -39,6 +50,7 @@
       drawer.classList.remove('is-open');
       toggleBtn.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('ae-menu-open');
+      resetMobileSubmenus();
     }
 
     toggleBtn.addEventListener('click', function () {
@@ -53,22 +65,41 @@
       closeBtn.addEventListener('click', closeDrawer);
     }
 
+    document.addEventListener('click', function (e) {
+      if (!drawer.classList.contains('is-open')) {
+        return;
+      }
+      if (!drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         closeDrawer();
         toggleBtn.focus();
       }
     });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1024 && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
   }
 
   /**
-   * Dropdown menu keyboard & aria-expanded accessibility.
+   * Dropdown menu keyboard, aria-expanded, and mobile accordion toggle.
    */
   function initDropdownAccessibility() {
-    var dropdownParents = document.querySelectorAll('.ae-nav .menu-item-has-children');
+    var dropdownParents = document.querySelectorAll('.ae-nav-menu .menu-item-has-children');
+
+    if (!dropdownParents.length) {
+      return;
+    }
 
     dropdownParents.forEach(function (item) {
-      var link = item.querySelector('a');
+      var link = item.querySelector(':scope > a');
       if (!link) {
         return;
       }
@@ -76,21 +107,56 @@
       link.setAttribute('aria-expanded', 'false');
 
       item.addEventListener('mouseenter', function () {
-        link.setAttribute('aria-expanded', 'true');
+        if (window.innerWidth > 1024) {
+          link.setAttribute('aria-expanded', 'true');
+        }
       });
 
       item.addEventListener('mouseleave', function () {
-        link.setAttribute('aria-expanded', 'false');
+        if (window.innerWidth > 1024) {
+          link.setAttribute('aria-expanded', 'false');
+        }
       });
 
       link.addEventListener('focus', function () {
-        link.setAttribute('aria-expanded', 'true');
+        if (window.innerWidth > 1024) {
+          link.setAttribute('aria-expanded', 'true');
+        }
       });
 
       item.addEventListener('focusout', function (e) {
-        if (!item.contains(e.relatedTarget)) {
+        if (window.innerWidth > 1024 && !item.contains(e.relatedTarget)) {
           link.setAttribute('aria-expanded', 'false');
         }
+      });
+
+      link.addEventListener('click', function (e) {
+        if (window.innerWidth > 1024) {
+          return;
+        }
+
+        var isOpen = item.classList.contains('is-open');
+        var href = (link.getAttribute('href') || '').trim();
+
+        if (!isOpen || href === '#' || href === '') {
+          e.preventDefault();
+        }
+
+        if (item.parentElement) {
+          var siblings = item.parentElement.querySelectorAll(':scope > .menu-item-has-children.is-open');
+          siblings.forEach(function (sibling) {
+            if (sibling !== item) {
+              sibling.classList.remove('is-open');
+              var siblingLink = sibling.querySelector(':scope > a');
+              if (siblingLink) {
+                siblingLink.setAttribute('aria-expanded', 'false');
+              }
+            }
+          });
+        }
+
+        item.classList.toggle('is-open', !isOpen);
+        link.setAttribute('aria-expanded', String(!isOpen));
       });
     });
   }

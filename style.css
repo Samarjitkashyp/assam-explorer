@@ -39,17 +39,33 @@ Text Domain: assam-explorer
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
+  max-width: 100%;
   font-family: var(--ae-font-sans);
   font-size: 16px;
   line-height: 1.65;
   color: var(--ae-text);
   background-color: var(--ae-white);
   -webkit-font-smoothing: antialiased;
+}
+
+main,
+section {
+  min-width: 0;
+}
+
+iframe,
+video,
+embed,
+object {
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -94,10 +110,18 @@ button {
 .ae-container {
   width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin-left: auto;
   margin-right: auto;
   padding-left: 20px;
   padding-right: 20px;
+}
+
+@media (max-width: 640px) {
+  .ae-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
 
 .ae-btn {

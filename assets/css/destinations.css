@@ -725,7 +725,11 @@
 	}
 
 	.ae-dest-hero {
-		padding: 56px 0 72px;
+		padding: 52px 0 64px;
+	}
+
+	.ae-dest-hero__title {
+		font-size: clamp(1.75rem, 6vw, 2.5rem);
 	}
 
 	.ae-dest-quickbar {
@@ -750,8 +754,22 @@
 		font-size: 0.86rem;
 	}
 
+	.ae-dest-card__media {
+		height: 200px;
+	}
+
+	.ae-dest-card__badge,
+	.ae-dest-card__season {
+		font-size: 0.68rem;
+		padding: 4px 10px;
+	}
+
 	.ae-dest-card__body {
 		padding: 18px 18px 20px;
+	}
+
+	.ae-cta-inner {
+		padding: 0 4px;
 	}
 
 	.ae-cta-title br {
@@ -765,6 +783,16 @@
 
 	.ae-cta-actions .ae-btn {
 		width: 100%;
+	}
+
+	.ae-faq-question {
+		padding: 16px;
+		font-size: 0.95rem;
+		gap: 12px;
+	}
+
+	.ae-faq-answer.active {
+		padding: 0 16px 18px;
 	}
 }
 
@@ -869,4 +897,12 @@
 	.ae-sdest-searchbar__action {
 		grid-column: span 1;
 	}
+}
+
+/* Grid/flex overflow guards */
+.ae-dest-grid > *,
+.ae-dest-card,
+.ae-faq-grid > *,
+.ae-sdest-searchbar__field {
+	min-width: 0;
 }

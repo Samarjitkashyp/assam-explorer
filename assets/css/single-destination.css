@@ -22,10 +22,24 @@
 	padding-right: 50px;
 }
 
+@media (max-width: 1024px) {
+	.ae-sdest-page .ae-container {
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+}
+
 @media (max-width: 768px) {
 	.ae-sdest-page .ae-container {
 		padding-left: 20px;
 		padding-right: 20px;
+	}
+}
+
+@media (max-width: 480px) {
+	.ae-sdest-page .ae-container {
+		padding-left: 16px;
+		padding-right: 16px;
 	}
 }
 
@@ -1757,7 +1771,9 @@
 		position: static;
 	}
 
-	.ae-related-grid {
+	.ae-related-grid,
+	.ae-sdest-reach,
+	.ae-sdest-seasons {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
@@ -1850,7 +1866,11 @@
 	}
 
 	.ae-sdest-hero {
-		padding: 56px 0 76px;
+		padding: 52px 0 68px;
+	}
+
+	.ae-sdest-hero__title {
+		font-size: clamp(1.75rem, 6vw, 2.5rem);
 	}
 
 	.ae-sdest-hero__actions {
@@ -1884,6 +1904,10 @@
 		border-radius: 14px;
 	}
 
+	.ae-sdest-spots-grid {
+		grid-auto-columns: 88%;
+	}
+
 	.ae-stay-food-card {
 		padding: 20px 16px;
 	}
@@ -1896,8 +1920,28 @@
 		padding: 18px;
 	}
 
-	.ae-sdest-quote-card {
-		padding: 22px 18px;
+	.ae-sdest-quote-card,
+	.ae-sdest-quote-card--full {
+		padding: 20px 16px;
+	}
+
+	.ae-itinerary-toggle {
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.ae-faq-question {
+		padding: 16px;
+		font-size: 0.95rem;
+		gap: 12px;
+	}
+
+	.ae-faq-answer.active {
+		padding: 0 16px 18px;
+	}
+
+	.ae-cta-inner {
+		padding: 0 4px;
 	}
 
 	.ae-cta-title br {
@@ -1972,6 +2016,12 @@
 	transform: translateY(0);
 }
 
+@media (max-width: 900px) {
+	.ae-sdest-gallery {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 @media (max-width: 640px) {
 	.ae-sdest-gallery {
 		grid-template-columns: 1fr;
@@ -1979,6 +2029,23 @@
 
 	.ae-gallery-item {
 		height: 200px;
+	}
+
+	.ae-lightbox {
+		padding: 14px;
+	}
+
+	.ae-lightbox__nav {
+		width: 38px;
+		height: 38px;
+	}
+
+	.ae-lightbox__prev {
+		left: 10px;
+	}
+
+	.ae-lightbox__next {
+		right: 10px;
 	}
 }
 
@@ -2180,4 +2247,15 @@
 .ae-faq-answer a:hover,
 .ae-sdest-prose a:hover {
 	color: var(--ae-primary-hover, #045cb4);
+}
+
+/* Grid/flex overflow guards */
+.ae-sdest-layout > *,
+.ae-sdest-block,
+.ae-related-grid > *,
+.ae-sdest-reach > *,
+.ae-sdest-seasons > *,
+.ae-sdest-stay-food > *,
+.ae-faq-grid > * {
+	min-width: 0;
 }

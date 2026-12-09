@@ -88,18 +88,6 @@ if ( ! function_exists( 'ae_primary_menu_fallback' ) ) {
 			?>
 		</div>
 
-		<button
-			type="button"
-			class="ae-mobile-toggle"
-			aria-controls="ae-primary-nav"
-			aria-expanded="false"
-			aria-label="<?php esc_attr_e( 'Toggle navigation', 'assam-explorer' ); ?>"
-		>
-			<span class="ae-hamburger-line"></span>
-			<span class="ae-hamburger-line"></span>
-			<span class="ae-hamburger-line"></span>
-		</button>
-
 		<nav id="ae-primary-nav" class="ae-nav-wrap" aria-label="<?php esc_attr_e( 'Primary Navigation', 'assam-explorer' ); ?>">
 			<?php
 			wp_nav_menu(
@@ -111,6 +99,31 @@ if ( ! function_exists( 'ae_primary_menu_fallback' ) ) {
 				)
 			);
 			?>
+			<div class="ae-mobile-drawer-cta">
+				<a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="ae-btn ae-btn-primary">
+					<?php esc_html_e( 'Plan Your Trip', 'assam-explorer' ); ?>
+				</a>
+			</div>
 		</nav>
+
+		<div class="ae-header-actions">
+			<div class="ae-header-cta">
+				<a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="ae-btn ae-btn-primary">
+					<?php esc_html_e( 'Plan Your Trip', 'assam-explorer' ); ?>
+				</a>
+			</div>
+
+			<button
+				type="button"
+				class="ae-mobile-toggle"
+				aria-controls="ae-primary-nav"
+				aria-expanded="false"
+				aria-label="<?php esc_attr_e( 'Toggle navigation', 'assam-explorer' ); ?>"
+			>
+				<span class="ae-hamburger-line"></span>
+				<span class="ae-hamburger-line"></span>
+				<span class="ae-hamburger-line"></span>
+			</button>
+		</div>
 	</div>
 </header>

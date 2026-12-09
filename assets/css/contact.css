@@ -1,0 +1,852 @@
+/* ==========================================================================
+   Contact Us Page Stylesheet — Assam Explorer
+   ========================================================================== */
+
+.ae-contact-page {
+  color: var(--ae-text);
+  background-color: var(--ae-white);
+}
+
+/* Shared Typography Helpers */
+.ae-contact-page .ae-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ae-primary);
+  margin-bottom: 10px;
+}
+
+.ae-contact-page .ae-eyebrow--gold {
+  color: #fbbf24;
+}
+
+.ae-contact-page .ae-section-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.ae-contact-page .ae-section-title {
+  font-family: var(--ae-font-slab);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ae-dark);
+  margin: 0 0 12px;
+}
+
+.ae-contact-page .ae-section-sub {
+  font-size: 1.02rem;
+  color: #64748b;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 1. Hero Banner */
+.ae-contact-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 92px 0 116px;
+  text-align: center;
+  color: var(--ae-white);
+}
+
+.ae-contact-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.86) 0%, rgba(30, 41, 59, 0.76) 100%);
+  z-index: 1;
+}
+
+.ae-contact-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.ae-contact-hero__title {
+  font-family: var(--ae-font-slab);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ae-white);
+  margin: 0 0 16px;
+}
+
+.ae-contact-hero__subtitle {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ae-contact-hero__actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ae-contact-hero__actions .ae-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.ae-contact-hero__actions .ae-btn-outline {
+  color: var(--ae-dark);
+  border: 2px solid var(--ae-white);
+  background-color: var(--ae-white);
+}
+
+.ae-contact-hero__actions .ae-btn-outline:hover,
+.ae-contact-hero__actions .ae-btn-outline:focus-visible {
+  background-color: var(--ae-bg-light);
+  border-color: var(--ae-bg-light);
+  color: var(--ae-dark);
+  transform: translateY(-2px);
+}
+
+/* 2. Floating Quick Contact Cards */
+.ae-quick-contact {
+  position: relative;
+  z-index: 10;
+  margin-top: -52px;
+}
+
+.ae-quick-contact__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.ae-quick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--ae-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  transition: transform var(--ae-transition), box-shadow var(--ae-transition), border-color var(--ae-transition);
+  color: var(--ae-text);
+}
+
+.ae-quick-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+  border-color: var(--ae-primary);
+  color: var(--ae-text);
+}
+
+.ae-quick-card__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--ae-bg-light);
+  color: var(--ae-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.ae-quick-card--whatsapp .ae-quick-card__icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ae-quick-card__icon--gold {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.ae-quick-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ae-quick-card__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.ae-quick-card__value {
+  font-family: var(--ae-font-slab);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ae-dark);
+  margin: 3px 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.ae-quick-card__meta {
+  font-size: 0.83rem;
+  color: #64748b;
+}
+
+/* 3. 2-Column Inquiry Section */
+.ae-contact-main {
+  padding: 68px 0 76px;
+}
+
+.ae-contact-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left Form Card */
+.ae-contact-form-card {
+  background: var(--ae-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.ae-contact-form-card__head {
+  margin-bottom: 24px;
+}
+
+.ae-contact-form-card__head .ae-section-title {
+  margin-bottom: 8px;
+}
+
+.ae-contact-sla-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #0369a1;
+  background: var(--ae-bg-light);
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin: 4px 0 0;
+}
+
+.ae-form-alert {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.ae-form-alert--success {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.ae-form-alert--error {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+/* Fallback Form Controls */
+.ae-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ae-form-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ae-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ae-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ae-dark);
+}
+
+.ae-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ae-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ae-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ae-chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ae-border);
+  background: var(--ae-white);
+  color: var(--ae-text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all var(--ae-transition);
+}
+
+.ae-chip input:checked + span {
+  background: var(--ae-primary);
+  border-color: var(--ae-primary);
+  color: var(--ae-white);
+}
+
+.ae-chip input:focus-visible + span {
+  outline: 2px solid var(--ae-primary);
+  outline-offset: 2px;
+}
+
+.ae-inquiry-form input[type="text"],
+.ae-inquiry-form input[type="email"],
+.ae-inquiry-form input[type="tel"],
+.ae-inquiry-form select,
+.ae-inquiry-form textarea,
+.ae-cf7-wrap .wpcf7-form-control:not(.wpcf7-submit):not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ae-border);
+  border-radius: 8px;
+  font-family: var(--ae-font-sans);
+  font-size: 0.96rem;
+  color: var(--ae-dark);
+  background-color: var(--ae-white);
+  transition: border-color var(--ae-transition), box-shadow var(--ae-transition);
+}
+
+.ae-inquiry-form input:focus,
+.ae-inquiry-form select:focus,
+.ae-inquiry-form textarea:focus,
+.ae-cf7-wrap .wpcf7-form-control:not(.wpcf7-submit):focus {
+  outline: none;
+  border-color: var(--ae-primary);
+  box-shadow: 0 0 0 3px rgba(4, 107, 210, 0.14);
+}
+
+.ae-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Contact Form 7 Styling */
+.ae-cf7-wrap .wpcf7-form p {
+  margin-bottom: 16px;
+}
+
+.ae-cf7-wrap .wpcf7-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ae-dark);
+  margin-bottom: 6px;
+}
+
+.ae-cf7-wrap .wpcf7-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f59e0b;
+  color: var(--ae-black);
+  font-family: var(--ae-font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ae-transition), transform var(--ae-transition);
+}
+
+.ae-cf7-wrap .wpcf7-submit:hover,
+.ae-cf7-wrap .wpcf7-submit:focus-visible {
+  background-color: #d97706;
+  transform: translateY(-2px);
+}
+
+.ae-cf7-wrap .wpcf7-not-valid-tip {
+  font-size: 0.84rem;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+.ae-cf7-wrap .wpcf7-response-output {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+/* Right Column: Guwahati Desk & Map */
+.ae-contact-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ae-desk-card {
+  background: var(--ae-bg-light);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.ae-desk-card__title {
+  font-family: var(--ae-font-slab);
+  font-size: 1.4rem;
+  color: var(--ae-dark);
+  margin: 0 0 10px;
+}
+
+.ae-desk-card__desc {
+  font-size: 0.95rem;
+  color: var(--ae-text);
+  margin-bottom: 22px;
+}
+
+.ae-desk-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ae-desk-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ae-desk-list i {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--ae-white);
+  color: var(--ae-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.ae-desk-list strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ae-dark);
+}
+
+.ae-desk-list span,
+.ae-desk-list a {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ae-text);
+}
+
+.ae-desk-list a:hover {
+  color: var(--ae-primary);
+}
+
+.ae-desk-badge {
+  display: inline-block !important;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e !important;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+}
+
+.ae-desk-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ae-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #16a34a;
+  color: var(--ae-white);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.ae-btn-whatsapp:hover {
+  background: #15803d;
+  color: var(--ae-white);
+}
+
+.ae-btn-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ae-white);
+  border: 1.5px solid var(--ae-dark);
+  color: var(--ae-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.ae-btn-dark-outline:hover {
+  background: var(--ae-dark);
+  color: var(--ae-white);
+}
+
+.ae-desk-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding-top: 16px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ae-dark);
+}
+
+.ae-desk-trust i {
+  color: #16a34a;
+  margin-right: 4px;
+}
+
+/* Map Card */
+.ae-map-card {
+  background: var(--ae-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.ae-map-card__frame {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: var(--ae-bg-light);
+}
+
+.ae-map-card__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.ae-map-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.ae-map-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ae-primary);
+  white-space: nowrap;
+}
+
+/* 4. Response SLA / Why Book With Us Strip */
+.ae-contact-sla {
+  background: var(--ae-bg-light);
+  padding: 72px 0;
+}
+
+.ae-sla-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ae-sla-card {
+  background: var(--ae-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 26px 22px;
+  transition: transform var(--ae-transition), box-shadow var(--ae-transition);
+}
+
+.ae-sla-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+.ae-sla-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.ae-sla-card h3 {
+  font-family: var(--ae-font-slab);
+  font-size: 1.08rem;
+  color: var(--ae-dark);
+  margin: 0 0 8px;
+}
+
+.ae-sla-card p {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* 5. Contact FAQs */
+.ae-contact-page .ae-faq {
+  padding: 72px 0 80px;
+}
+
+.ae-faq-list--single {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ae-contact-page .ae-faq-item {
+  background: var(--ae-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color var(--ae-transition), box-shadow var(--ae-transition);
+}
+
+.ae-contact-page .ae-faq-item.active {
+  border-color: var(--ae-primary);
+  box-shadow: 0 8px 20px rgba(4, 107, 210, 0.08);
+}
+
+.ae-contact-page .ae-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--ae-font-slab);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ae-dark);
+  cursor: pointer;
+}
+
+.ae-contact-page .ae-faq-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ae-bg-light);
+  color: var(--ae-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: transform var(--ae-transition), background-color var(--ae-transition), color var(--ae-transition);
+}
+
+.ae-contact-page .ae-faq-question.active .ae-faq-icon {
+  transform: rotate(45deg);
+  background: var(--ae-primary);
+  color: var(--ae-white);
+}
+
+.ae-contact-page .ae-faq-answer {
+  display: none;
+  padding: 0 22px 18px;
+  color: var(--ae-text);
+  font-size: 0.96rem;
+}
+
+.ae-contact-page .ae-faq-answer.active {
+  display: block;
+}
+
+.ae-contact-page .ae-faq-answer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ae-quick-contact__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ae-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-sla-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ae-contact-hero {
+    padding: 72px 0 96px;
+  }
+
+  .ae-quick-contact {
+    margin-top: -40px;
+  }
+
+  .ae-contact-main,
+  .ae-contact-sla,
+  .ae-contact-page .ae-faq {
+    padding: 52px 0;
+  }
+
+  .ae-contact-form-card {
+    padding: 24px 20px;
+  }
+
+  .ae-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-desk-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ae-quick-contact__grid,
+  .ae-sla-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ae-contact-hero {
+    padding: 52px 0 72px;
+  }
+
+  .ae-contact-hero__title {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .ae-contact-main,
+  .ae-contact-sla,
+  .ae-contact-page .ae-faq {
+    padding: 40px 0;
+  }
+
+  .ae-contact-form-card {
+    padding: 20px 16px;
+  }
+
+  .ae-desk-card {
+    padding: 22px 18px;
+  }
+
+  .ae-contact-hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ae-contact-hero__actions .ae-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ae-map-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ae-contact-page .ae-faq-question {
+    padding: 16px;
+    font-size: 0.96rem;
+    gap: 12px;
+  }
+
+  .ae-contact-page .ae-faq-answer.active {
+    padding: 0 16px 16px;
+  }
+}
+
+/* Grid/flex overflow guards */
+.ae-contact-grid > *,
+.ae-quick-contact__grid > *,
+.ae-sla-grid > *,
+.ae-contact-form-card,
+.ae-contact-sidebar,
+.ae-form-row > * {
+  min-width: 0;
+}

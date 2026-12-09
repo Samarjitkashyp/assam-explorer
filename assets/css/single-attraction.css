@@ -499,16 +499,45 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+	.ae-attr-page .ae-container {
+		padding-left: 28px;
+		padding-right: 28px;
+	}
 	.ae-attr-infobar { grid-template-columns: repeat(2, 1fr); }
+	.ae-attr-infobar__item {
+		border-bottom: 1px solid #e2e8f0;
+	}
+	.ae-attr-infobar__item:nth-child(2n) {
+		border-right: none;
+	}
+	.ae-attr-infobar__item:nth-last-child(-n+2) {
+		border-bottom: none;
+	}
 	.ae-attr-layout { grid-template-columns: 1fr; }
 	.ae-attr-quote-card { position: static; }
 	.ae-attr-reach { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+	.ae-attr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+	.ae-attr-hero {
+		padding: 72px 0 76px;
+	}
+	.ae-attr-body {
+		padding: 40px 0 28px;
+	}
 }
 
 @media (max-width: 640px) {
 	.ae-attr-page .ae-container {
 		padding-left: 20px;
 		padding-right: 20px;
+	}
+	.ae-attr-infobar-wrap {
+		margin-top: -32px;
 	}
 	.ae-attr-quote-card--full {
 		padding: 24px 18px;
@@ -521,5 +550,65 @@
 	.ae-attr-quote-form .ae-attr-field-row--3-wide {
 		grid-template-columns: 1fr;
 	}
+	.ae-attr-infobar__item {
+		padding: 16px 18px;
+		border-right: none;
+		border-bottom: 1px solid #e2e8f0;
+	}
+	.ae-attr-infobar__item:last-child {
+		border-bottom: none;
+	}
 	.ae-attr-block { padding: 22px 18px; }
+	.ae-lightbox {
+		padding: 14px;
+	}
+	.ae-lightbox__nav {
+		width: 38px;
+		height: 38px;
+	}
+	.ae-lightbox__prev {
+		left: 10px;
+	}
+	.ae-lightbox__next {
+		right: 10px;
+	}
+}
+
+@media (max-width: 480px) {
+	.ae-attr-page .ae-container {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+	.ae-attr-hero {
+		padding: 52px 0 64px;
+	}
+	.ae-attr-hero__title {
+		font-size: clamp(1.75rem, 6vw, 2.5rem);
+	}
+	.ae-attr-hero__actions {
+		flex-direction: column;
+		width: 100%;
+	}
+	.ae-attr-hero__actions .ae-btn {
+		width: 100%;
+	}
+	.ae-attr-block {
+		padding: 20px 16px;
+	}
+	.ae-attr-quote-card--full {
+		padding: 20px 16px;
+	}
+	.ae-attr-inquiry-section {
+		padding: 12px 0 48px;
+	}
+}
+
+/* Grid/flex overflow guards */
+.ae-attr-layout > *,
+.ae-attr-main,
+.ae-attr-block,
+.ae-attr-reach > *,
+.ae-attr-gallery > *,
+.ae-attr-field-row > * {
+	min-width: 0;
 }

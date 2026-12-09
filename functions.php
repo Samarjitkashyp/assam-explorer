@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASSAM_EXPLORER_VERSION', '10.8.0' );
+define( 'ASSAM_EXPLORER_VERSION', '11.0.0' );
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -99,7 +99,16 @@ function assam_explorer_scripts() {
 		);
 	}
 
-	if ( is_page_template( 'page-destinations.php' ) || is_page_template( 'page-top-attractions.php' ) || is_page( 'destinations' ) || is_page( 'all-destinations' ) || is_page( 'all-top-attraction' ) || is_page( 'top-attractions' ) ) {
+	if ( is_page( array( 'contact', 'contact-us' ) ) || is_page_template( 'page-contact.php' ) ) {
+		wp_enqueue_style(
+			'assam-explorer-contact',
+			get_template_directory_uri() . '/assets/css/contact.css',
+			array( 'assam-explorer-style' ),
+			ASSAM_EXPLORER_VERSION
+		);
+	}
+
+	if ( is_page_template( 'page-destinations.php' ) || is_page_template( 'page-top-attractions.php' ) || is_tax( array( 'destination_category', 'attraction_category' ) ) || is_page( 'destinations' ) || is_page( 'all-destinations' ) || is_page( 'all-top-attraction' ) || is_page( 'top-attractions' ) ) {
 		wp_enqueue_style(
 			'assam-explorer-destinations',
 			get_template_directory_uri() . '/assets/css/destinations.css',
